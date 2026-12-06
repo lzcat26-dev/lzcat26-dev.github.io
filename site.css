@@ -1,0 +1,85 @@
+:root {
+  --bg: #ffffff;
+  --bg-sub: #f4f5f2;
+  --ink: #222222;
+  --ink-soft: #666666;
+  --line: #e2e2dc;
+  --link: #2d6b3c;
+  --code-bg: #f1f2ee;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1c1b;
+    --bg-sub: #242624;
+    --ink: #e8e8e4;
+    --ink-soft: #a3a39c;
+    --line: #383a37;
+    --link: #8cc79a;
+    --code-bg: #262826;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, "Yu Gothic", sans-serif;
+  line-height: 1.8;
+}
+a { color: var(--link); }
+img { max-width: 100%; }
+
+.wrap { max-width: 60rem; margin: 0 auto; padding: 0 16px; }
+
+.site-header { padding: 1.4rem 0 1rem; border-bottom: 2px solid var(--ink); display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.site-title { font-size: 1.3rem; font-weight: bold; margin: 0; }
+.site-title a { color: var(--ink); text-decoration: none; }
+.site-nav { display: flex; gap: 1.2rem; font-size: 0.9rem; flex-wrap: wrap; }
+
+.intro { padding: 1.6rem 0 0.4rem; }
+.intro p { margin: 0 0 0.6rem; }
+
+h2 { font-size: 1.15rem; margin: 2.2rem 0 1rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); }
+
+.works { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.4rem; }
+.work { color: var(--ink); text-decoration: none; display: block; }
+.work img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: var(--bg-sub); }
+.work h3 { font-size: 1.05rem; margin: 0.6rem 0 0.1rem; color: var(--link); }
+.work:hover h3 { text-decoration: underline; }
+.work .kind { font-size: 0.8rem; color: var(--ink-soft); margin: 0 0 0.3rem; }
+.work p { font-size: 0.9rem; margin: 0; }
+.work.noimg { background: var(--bg-sub); border-radius: 4px; padding: 0.2rem 1rem 1rem; }
+
+.columns { list-style: none; padding: 0; margin: 0; }
+.columns li { padding: 0.8rem 0; border-bottom: 1px dashed var(--line); }
+.columns a { font-weight: bold; }
+.columns p { margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+.page { max-width: 44rem; padding: 1.8rem 0 1rem; }
+.page h1 { font-size: 1.5rem; line-height: 1.5; margin: 0 0 0.3rem; }
+.page .kind, .page .updated { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 1.8rem; }
+.page h2 { margin-top: 2.4rem; }
+.page p { margin: 0 0 1rem; }
+.page ul, .page ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+.page li { margin: 0.15rem 0; }
+.page dl { margin: 0 0 1rem; }
+.page dt { font-weight: bold; margin-top: 0.6rem; }
+.page dd { margin: 0 0 0.4rem; }
+.page code { font-family: Consolas, Menlo, monospace; font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; }
+.page pre { background: var(--code-bg); padding: 0.8rem 1rem; border-radius: 4px; overflow-x: auto; margin: 0 0 1rem; line-height: 1.6; }
+.page pre code { background: none; padding: 0; font-size: 0.86rem; }
+.summary { background: var(--bg-sub); border-left: 4px solid var(--link); padding: 0.8rem 1rem; margin: 0 0 1rem; }
+.summary ul { margin: 0; }
+.numbers { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: 0.9rem; }
+.numbers th, .numbers td { border-bottom: 1px solid var(--line); padding: 0.5rem 0.4rem; text-align: left; vertical-align: top; }
+.numbers th { color: var(--ink-soft); font-weight: normal; font-size: 0.82rem; }
+.shot { margin: 1.2rem 0 1.4rem; }
+.shot img { display: block; width: 100%; border-radius: 4px; }
+.shot figcaption { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.4rem; }
+.dl { display: inline-block; margin: 0.4rem 0 0.6rem; padding: 0.6rem 1.2rem; border-radius: 4px; background: var(--link); color: var(--bg); text-decoration: none; font-weight: bold; }
+.dl:hover { opacity: 0.88; }
+.back { display: inline-block; margin-top: 2rem; }
+
+.site-footer { margin-top: 3rem; padding: 1.2rem 0 2rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--ink-soft); }
+.site-footer p { margin: 0.2rem 0; }

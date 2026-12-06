@@ -6,117 +6,7 @@
 <title>LZCのアドオン倉庫</title>
 <meta name="description" content="個人で作っているMinecraft Bedrock向けアドオンの倉庫です。">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1868783573127394" crossorigin="anonymous"></script>
-<style>
-  :root {
-    --paper: #f1efe8;
-    --paper-raised: #ffffff;
-    --ink: #211f1a;
-    --ink-soft: #6b6759;
-    --line: #ddd8ca;
-    --accent: #3d5a63;
-    --accent-soft: #d8e2e1;
-
-    --font-body: -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", system-ui, sans-serif;
-    --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
-
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #17181a;
-      --paper-raised: #1f2124;
-      --ink: #ece9e1;
-      --ink-soft: #9a9689;
-      --line: #34332f;
-      --accent: #7fa6ac;
-      --accent-soft: #253235;
-    }
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-body);
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .wrap { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
-
-  .site-header { padding: 2rem 0 1.5rem; border-bottom: 1px solid var(--line); }
-  .site-header .row {
-    display: flex; align-items: baseline; justify-content: space-between;
-    gap: 1.5rem; flex-wrap: wrap;
-  }
-  .wordmark {
-    font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em;
-    display: flex; align-items: center; gap: 0.55rem;
-  }
-  .wordmark .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--accent); flex: none; }
-  .site-nav { display: flex; gap: 1.6rem; font-size: 0.86rem; color: var(--ink-soft); }
-  .site-nav a { text-decoration: none; }
-  .site-nav a:hover { color: var(--ink); }
-
-  .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 5vw, 3rem); display: grid; gap: 1.1rem; max-width: 42rem; }
-  .hero h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.35; margin: 0; font-weight: 700; text-wrap: balance; letter-spacing: 0.01em; }
-  .hero p { margin: 0; color: var(--ink-soft); line-height: 1.9; font-size: 0.96rem; max-width: 34rem; }
-
-  .section-label { display: flex; align-items: baseline; gap: 0.75rem; margin: 0 0 1.25rem; padding-top: 0.25rem; }
-  .section-label .n { font-family: var(--font-mono); color: var(--accent); font-size: 0.8rem; }
-  .section-label h2 { font-size: 1rem; margin: 0; font-weight: 700; letter-spacing: 0.02em; }
-  .section-label .rule { flex: 1; height: 1px; background: var(--line); }
-
-  .catalog { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1.1rem; }
-
-  .card {
-    background: var(--paper-raised); border: 1px solid var(--line); border-radius: 0.35rem;
-    padding: 1.25rem 1.25rem 1.1rem; display: flex; flex-direction: column; gap: 0.85rem;
-    min-height: 15rem; text-align: left; text-decoration: none;
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); outline: none; }
-  .card:focus-visible { box-shadow: 0 0 0 2px var(--accent-soft); }
-
-  .card-glyph {
-    width: 100%; aspect-ratio: 16 / 10; border-radius: 0.25rem;
-    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0 1px, transparent 1px 3px), var(--accent-soft);
-    display: grid; place-items: center; color: var(--accent);
-  }
-  .card-glyph svg { width: 2.4rem; height: 2.4rem; }
-
-  .card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-  .tag {
-    font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.05em;
-    padding: 0.2rem 0.5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft);
-  }
-  .tag.status-live { color: var(--accent); border-color: var(--accent); }
-
-  .card h3 { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
-  .card p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; flex: 1; }
-  .card .go { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); display: flex; align-items: center; gap: 0.35rem; }
-
-  .card.empty { align-items: center; justify-content: center; text-align: center; color: var(--ink-soft); border-style: dashed; }
-  .card.empty:hover { transform: none; border-color: var(--line); }
-  .card.empty .eyebrow { margin-bottom: 0.3rem; }
-  .card.empty p { flex: none; font-size: 0.8rem; }
-
-  .site-footer {
-    border-top: 1px solid var(--line); padding: 1.6rem 0 2.5rem;
-    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-    font-size: 0.78rem; color: var(--ink-soft);
-  }
-  .site-footer a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
-</style>
+<link rel="stylesheet" href="site.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9WYDVB98K9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -128,291 +18,78 @@
 <body>
   <div class="wrap">
     <header class="site-header">
-      <div class="row">
-        <div class="wordmark"><span class="dot"></span><span style="font-weight:700;">LZC</span><span style="font-family:var(--font-body);font-weight:400;margin-left:0.4em;letter-spacing:0;">のアドオン倉庫</span></div>
-        <nav class="site-nav">
-          <a href="#catalog">作品一覧</a>
-          <a href="#columns">コラム</a>
-          <a href="about.html">このサイトについて</a>
-        </nav>
-      </div>
+      <p class="site-title"><a href="index.html">LZCのアドオン倉庫</a></p>
+      <nav class="site-nav">
+        <a href="#works">作品</a>
+        <a href="#columns">コラム</a>
+        <a href="about.html">このサイトについて</a>
+      </nav>
     </header>
 
-    <section class="hero">
-      <p class="eyebrow">Minecraft Bedrock Addon Catalog</p>
-      <h1>在庫、随時更新。</h1>
-      <p>個人で作っているMinecraft Bedrock向けアドオンの倉庫です。ダウンロードはこのサイト上で行えます。各作品の紹介と、実際の入手はそれぞれの詳細ページから。</p>
+    <section class="intro">
+      <p>LZCです。マイクラ統合版のアドオンやワールドを作っています。</p>
+      <p>ここには、今まで作ったものと、作っているときに調べたことを置いています。ダウンロードは各作品のページからどうぞ。</p>
     </section>
 
-    <section class="catalog" id="catalog">
-      <div class="section-label">
-        <span class="n">001</span>
-        <h2>作品一覧</h2>
-        <span class="rule"></span>
-      </div>
+    <h2 id="works">作品</h2>
+    <div class="works">
+      <a class="work" href="relicclash.html">
+        <img src="images/rc-hero.gif" alt="Relic Clash のプレイ画面" loading="lazy">
+        <h3>Relic Clash</h3>
+        <p class="kind">PvP / ワールド</p>
+        <p>11のジョブと5つのマップで点を取り合う個人戦ワールド。ULTと、お金で買う強化で戦い方を育てる。</p>
+      </a>
+      <a class="work" href="otozure2.html">
+        <img src="images/otz2-hero.jpg" alt="オトズレ2 の廃工場" loading="lazy">
+        <h3>オトズレ2</h3>
+        <p class="kind">ホラー / ワールド</p>
+        <p>嵐の夜、逃げこんだ廃工場で7台の監視カメラを見張る。高次干渉嵐オトズレの続編。</p>
+      </a>
+      <a class="work" href="lzguns.html">
+        <img src="images/lzg-hold-m16.jpg" alt="M16 を構えたところ" loading="lazy">
+        <h3>LZ GUNS</h3>
+        <p class="kind">銃 / PvP</p>
+        <p>M16、SVD、L96A1、火縄銃など8種類の銃を追加。スコープ、リロード、射撃練習の的つき。</p>
+      </a>
+      <a class="work" href="otozure.html">
+        <img src="images/otz-hero.jpg" alt="高次干渉嵐オトズレ の監視小屋" loading="lazy">
+        <h3>高次干渉嵐オトズレ</h3>
+        <p class="kind">ホラー / サバイバル</p>
+        <p>監視小屋で一晩、モニター越しに異常を見張る。電力と室温を保ちながら、来てはいけないものをやり過ごす。</p>
+      </a>
+      <a class="work noimg" href="outline.html">
+        <h3>LZ OUTLINE</h3>
+        <p class="kind">ツール / マルチプレイ</p>
+        <p>プレイヤーに16色の、壁越しに見えるアウトラインを付ける。全員・同じ色どうし・特定の人だけ、の3通りの見せ方をタグだけで。</p>
+      </a>
+    </div>
 
-      <div class="grid">
-        <a class="card" href="relicclash.html" aria-label="Relic Clashの詳細を見る">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M17 2L7 22"></path>
-              <path d="M4 7l4 2M20 15l-4-2" stroke-opacity="0.6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag status-live">公開中</span>
-            <span class="tag">PvP</span>
-            <span class="tag">ワールド</span>
-          </div>
-          <h3>Relic Clash</h3>
-          <p>11のジョブと5つのマップで点を取り合う個人戦ワールド。ULTと、お金で買う強化で戦い方を育てる。</p>
-          <span class="go">詳細を見る →</span>
-        </a>
-        <a class="card" href="otozure2.html" aria-label="オトズレ2の詳細を見る">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <rect x="3" y="5" width="18" height="12" rx="1"></rect>
-              <path d="M8 21h8M12 17v4" stroke-opacity="0.6"></path>
-              <path d="M7 9l2 2M15 9l2 2" stroke-opacity="0.5"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag status-live">公開中</span>
-            <span class="tag">ホラー</span>
-            <span class="tag">ワールド</span>
-          </div>
-          <h3>オトズレ2</h3>
-          <p>嵐の夜、逃げこんだ廃工場で7台の監視カメラを見張る。高次干渉嵐オトズレの続編。</p>
-          <span class="go">詳細を見る →</span>
-        </a>
-
-
-        <a class="card" href="lzguns.html" aria-label="LZ GUNSの詳細を見る">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <circle cx="12" cy="12" r="7"></circle>
-              <path d="M12 2v5M12 17v5M2 12h5M17 12h5"></path>
-              <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"></circle>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag status-live">公開中</span>
-            <span class="tag">銃</span>
-            <span class="tag">PvP</span>
-          </div>
-          <h3>LZ GUNS</h3>
-          <p>M16、SVD、L96A1、火縄銃など8種類の銃を追加。スコープ、リロード、射撃練習の的つき。</p>
-          <span class="go">詳細を見る →</span>
-        </a>
-
-        <a class="card" href="outline.html" aria-label="LZ OUTLINEの詳細を見る">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <rect x="2.5" y="5" width="19" height="14" rx="0.5" stroke-opacity="0.35"></rect>
-              <circle cx="12" cy="8.5" r="2"></circle>
-              <path d="M9 11.5h6v5H9z"></path>
-              <path d="M9 16.5v3M15 16.5v3" stroke-opacity="0.6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag status-live">公開中</span>
-            <span class="tag">ツール</span>
-            <span class="tag">マルチプレイ</span>
-          </div>
-          <h3>LZ OUTLINE</h3>
-          <p>プレイヤーに16色の、壁越しに見えるアウトラインを付ける。全員・同じ色どうし・特定の人だけ、の3通りの見せ方をタグだけで。</p>
-          <span class="go">詳細を見る →</span>
-        </a>
-
-        <a class="card" href="otozure.html" aria-label="高次干渉嵐オトズレの詳細を見る">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <rect x="3" y="4" width="18" height="12" rx="1"></rect>
-              <path d="M8 20h8M12 16v4"></path>
-              <path d="M7 8h4M7 11h6" stroke-opacity="0.6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag status-live">公開中</span>
-            <span class="tag">ホラー</span>
-            <span class="tag">サバイバル</span>
-          </div>
-          <h3>高次干渉嵐オトズレ</h3>
-          <p>監視小屋で一晩、モニター越しに異常を見張る。電力と室温を保ちながら、来てはいけないものをやり過ごせ。</p>
-          <span class="go">詳細を見る →</span>
-        </a>
-
-      </div>
-    </section>
-
-    <section class="catalog" id="columns">
-      <div class="section-label">
-        <span class="n">002</span>
-        <h2>コラム</h2>
-        <span class="rule"></span>
-      </div>
-
-      <div class="grid">
-        <a class="card" href="column-pbr.html" aria-label="PBR でブロックを光らせる・つやを出すを読む">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <rect x="5" y="7" width="14" height="14" stroke-opacity="0.6"></rect>
-              <rect x="9" y="11" width="6" height="6"></rect>
-              <path d="M12 2v3M5.5 4l1.5 2M18.5 4L17 6" stroke-opacity="0.6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag">PBR</span>
-            <span class="tag">リソースパック</span>
-          </div>
-          <h3>PBR でブロックを光らせる・つやを出す</h3>
-          <p>texture_set.json と MER の値。一部だけ光らせる絵の作り方と、透明度で色が消える落とし穴。</p>
-          <span class="go">読む →</span>
-        </a>
-
-        <a class="card" href="column-sound-definitions.html" aria-label="サウンドの定義についてを読む">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M4 9.5h4l5-4v13l-5-4H4z"></path>
-              <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke-opacity="0.6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag">サウンド</span>
-            <span class="tag">リソースパック</span>
-          </div>
-          <h3>サウンドの定義について</h3>
-          <p>遠くで鳴らない、全員に聞こえる、離れたほうが大きい。音のつまずきの原因と直し方。</p>
-          <span class="go">読む →</span>
-        </a>
-
-        <a class="card" href="column-particle-motion.html" aria-label="パーティクルの動かし方を読む">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M3 18L19 6"></path>
-              <circle cx="7" cy="9" r="1" fill="currentColor" stroke="none"></circle>
-              <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"></circle>
-              <circle cx="17" cy="13" r="1" fill="currentColor" stroke="none"></circle>
-              <path d="M15 4.5l4.5 1.5-1.5 4.5" stroke-opacity="0.6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag">パーティクル</span>
-            <span class="tag">スクリプト</span>
-          </div>
-          <h3>パーティクルの動かし方</h3>
-          <p>まっすぐ飛ばす、進む向きに伸ばす、渦を巻かせる。変数の渡し方の落とし穴も。</p>
-          <span class="go">読む →</span>
-        </a>
-
-        <a class="card" href="column-through-wall.html" aria-label="壁を透けて見えるエンティティの作り方を読む">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M3 4h7v16H3z" stroke-opacity="0.45"></path>
-              <circle cx="16" cy="7.5" r="2"></circle>
-              <path d="M13 11h6v5h-6zM13.5 16v4M18.5 16v4"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag">マテリアル</span>
-            <span class="tag">エンティティ</span>
-          </div>
-          <h3>壁を透けて見えるエンティティの作り方</h3>
-          <p>壁を無視して描くマテリアルと、ステンシルで輪郭だけを残すやり方。</p>
-          <span class="go">読む →</span>
-        </a>
-
-        <a class="card" href="column-held-item-anim.html" aria-label="手持ちアイテムのアニメーションを再生する方法を読む">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M3 10h13l2 2h3v3H9l-2 4H4l1.5-4H3z"></path>
-              <path d="M17 7l2-2M19 9l2-1" stroke-opacity="0.6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag">アニメーション</span>
-            <span class="tag">attachable</span>
-          </div>
-          <h3>手持ちアイテムのアニメーションを再生する方法</h3>
-          <p>playAnimation では動かない。Molang とコントローラーで切り替えるやり方と、ボーンの足し算の落とし穴。</p>
-          <span class="go">読む →</span>
-        </a>
-
-        <a class="card" href="column-hud-image.html" aria-label="画面に画像や動画を出す方法を読む">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <rect x="2.5" y="4.5" width="19" height="13" rx="1"></rect>
-              <path d="M10 8.5v5l4-2.5z"></path>
-              <path d="M8 20.5h8" stroke-opacity="0.6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag">UI</span>
-            <span class="tag">スクリプト</span>
-          </div>
-          <h3>画面に画像や動画を出す方法</h3>
-          <p>タイトルの文字を合図にして、好きなタイミングで画像を出す。コマ送りで動画のようにも。</p>
-          <span class="go">読む →</span>
-        </a>
-
-        <a class="card" href="column-visible-entity.html" aria-label="特定の人にしか見えないエンティティの作り方を読む">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
-              <circle cx="12" cy="12" r="2.5"></circle>
-              <path d="M17 17l3 3" stroke-opacity="0.6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag">スクリプト</span>
-            <span class="tag">エンティティ</span>
-          </div>
-          <h3>特定の人にしか見えないエンティティの作り方</h3>
-          <p>プレイヤーごとにプロパティを上書きして、見せたい人にだけ描く。一度だと消える落とし穴つき。</p>
-          <span class="go">読む →</span>
-        </a>
-
-        <a class="card" href="column-override-damage.html" aria-label="無敵時間を無視してダメージを与える方法を読む">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" stroke-opacity="0.6"></path>
-              <path d="M13 6l-3 6h4l-3 6"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag">スクリプト</span>
-            <span class="tag">ダメージ</span>
-          </div>
-          <h3>無敵時間を無視してダメージを与える方法</h3>
-          <p>毎ティック入れても全部当たる override のダメージと、ノックバックをおさえる書き方。</p>
-          <span class="go">読む →</span>
-        </a>
-
-        <a class="card" href="column-white-lines.html" aria-label="遠くのブロックにだけ線が出る原因と直し方を読む">
-          <div class="card-glyph" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <rect x="4" y="4" width="7" height="7" stroke-opacity="0.6"></rect>
-              <rect x="13" y="4" width="7" height="7" stroke-opacity="0.6"></rect>
-              <rect x="4" y="13" width="7" height="7" stroke-opacity="0.6"></rect>
-              <rect x="13" y="13" width="7" height="7" stroke-opacity="0.6"></rect>
-              <path d="M12 3v18M3 12h18"></path>
-            </svg>
-          </div>
-          <div class="card-tags">
-            <span class="tag">リソースパック</span>
-            <span class="tag">ブロック</span>
-          </div>
-          <h3>遠くのブロックにだけ線が出る原因と直し方</h3>
-          <p>近づくと消える、自作ブロックのふちの線。絵の形と、合計の大きさの上限が原因でした。</p>
-          <span class="go">読む →</span>
-        </a>
-
-      </div>
-    </section>
+    <h2 id="columns">コラム</h2>
+    <p>作っていてつまずいたところと、その直し方のメモです。</p>
+    <ul class="columns">
+      <li><a href="column-pbr.html">PBR でブロックを光らせる・つやを出す</a>
+        <p>texture_set.json と MER の値。一部だけ光らせる絵の作り方と、透明度で色が消える落とし穴。</p></li>
+      <li><a href="column-sound-definitions.html">サウンドの定義について</a>
+        <p>遠くで鳴らない、全員に聞こえる、離れたほうが大きい。音のつまずきの原因と直し方。</p></li>
+      <li><a href="column-particle-motion.html">パーティクルの動かし方</a>
+        <p>まっすぐ飛ばす、進む向きに伸ばす、渦を巻かせる。変数の渡し方の落とし穴も。</p></li>
+      <li><a href="column-through-wall.html">壁を透けて見えるエンティティの作り方</a>
+        <p>壁を無視して描くマテリアルと、ステンシルで輪郭だけを残すやり方。</p></li>
+      <li><a href="column-held-item-anim.html">手持ちアイテムのアニメーションを再生する方法</a>
+        <p>playAnimation では動かない。Molang とコントローラーで切り替えるやり方と、ボーンの足し算の落とし穴。</p></li>
+      <li><a href="column-hud-image.html">画面に画像や動画を出す方法</a>
+        <p>タイトルの文字を合図にして、好きなタイミングで画像を出す。コマ送りで動画のようにも。</p></li>
+      <li><a href="column-visible-entity.html">特定の人にしか見えないエンティティの作り方</a>
+        <p>プレイヤーごとにプロパティを上書きして、見せたい人にだけ描く。一度だと消える落とし穴つき。</p></li>
+      <li><a href="column-override-damage.html">無敵時間を無視してダメージを与える方法</a>
+        <p>毎ティック入れても全部当たる override のダメージと、ノックバックをおさえる書き方。</p></li>
+      <li><a href="column-white-lines.html">遠くのブロックにだけ線が出る原因と直し方</a>
+        <p>近づくと消える、自作ブロックのふちの線。絵の形と、合計の大きさの上限が原因でした。</p></li>
+    </ul>
 
     <footer class="site-footer">
-      <span>ダウンロードはこのサイト上で行えます。<a href="about.html">このサイトについて</a> / <a href="privacy.html">プライバシーポリシー</a></span>
-      <span>© LZCのアドオン倉庫</span>
+      <p><a href="about.html">このサイトについて</a> / <a href="privacy.html">プライバシーポリシー</a></p>
+      <p>© LZCのアドオン倉庫</p>
     </footer>
   </div>
 </body>

@@ -1,0 +1,8 @@
+.lzc-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.4rem 0 1rem; margin: 0 0 1.2rem; border-bottom: 2px solid currentColor; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, "Yu Gothic", sans-serif; line-height: 1.6; letter-spacing: normal; text-transform: none; }
+.lzc-bar .lzc-title { margin: 0; font-size: 1.3rem; font-weight: bold; }
+.lzc-bar a { color: inherit; }
+.lzc-bar .lzc-title a { text-decoration: none; }
+.lzc-bar nav { display: flex; gap: 1.2rem; font-size: 0.9rem; flex-wrap: wrap; }
+.lzc-foot { display: block; margin-top: 3rem; padding: 1.2rem 0 2rem; border-top: 1px solid currentColor; font-size: 0.82rem; opacity: 0.8; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, "Yu Gothic", sans-serif; line-height: 1.6; letter-spacing: normal; text-transform: none; }
+.lzc-foot p { margin: 0.2rem 0; }
+.lzc-foot a { color: inherit; }
